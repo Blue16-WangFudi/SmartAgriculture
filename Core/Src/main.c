@@ -127,15 +127,15 @@ int main(void)
   MX_ADC2_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  OLED_Init();
-  OLED_CLS();
+  // OLED_Init();
+  // OLED_CLS();
 
   // ===========================传感器初始化，连接到华为云服务器===========================
-  OLED_ShowStr(0,0,"SmartAgriculture",1);
-  OLED_ShowStr(0,1,"Connecting to Server...",1);
+  // OLED_ShowStr(0,0,"SmartAgriculture",1);
+  // OLED_ShowStr(0,1,"Connecting to Server...",1);
   HAL_Delay(1000);
 
-  esp8266_init();
+  //esp8266_init();
   // while(dht11_init())
   // {
   //   HAL_Delay(500);
@@ -164,7 +164,7 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  OLED_CLS();
+  //OLED_CLS();
   while (1)
   {
     /* USER CODE END WHILE */
@@ -177,58 +177,59 @@ int main(void)
     HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_5);
     HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_5);
     HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_11);
+    printf("Hello World!!\r\n");
 
 
     // ===========================数据采集部分===========================
     // A 采集湿度数据
-    HAL_ADC_Start(&hadc1);
-    HAL_ADC_PollForConversion(&hadc1,20);
-    uint32_t moisture_value = HAL_ADC_GetValue(&hadc1);
-    char moisture_str[10];
-    sprintf(moisture_str,"MoistureValue: %d\r\n",moisture_value);
-    OLED_ShowStr(0, 1, moisture_str, 1);
-    printf(moisture_str);
+    // HAL_ADC_Start(&hadc1);
+    // HAL_ADC_PollForConversion(&hadc1,20);
+    // uint32_t moisture_value = HAL_ADC_GetValue(&hadc1);
+    // char moisture_str[10];
+    // sprintf(moisture_str,"MoistureValue: %d\r\n",moisture_value);
+    // OLED_ShowStr(0, 1, moisture_str, 1);
+    // printf(moisture_str);
 
 
-    // B 采集光照数据
-    HAL_ADC_Start(&hadc2);
-    HAL_ADC_PollForConversion(&hadc2,20);
-    uint32_t light_value = HAL_ADC_GetValue(&hadc2);
-    char light_str[10];
-    sprintf(light_str,"Light Value: %d\r\n",light_value);
-    OLED_ShowStr(0, 2, light_str, 1);
-    printf(light_str);
+    // // B 采集光照数据
+    // HAL_ADC_Start(&hadc2);
+    // HAL_ADC_PollForConversion(&hadc2,20);
+    // uint32_t light_value = HAL_ADC_GetValue(&hadc2);
+    // char light_str[10];
+    // sprintf(light_str,"Light Value: %d\r\n",light_value);
+    // OLED_ShowStr(0, 2, light_str, 1);
+    // printf(light_str);
 
     // C 采集湿度数据（DHT11）
     // dht11_read_data(&temp_value,&humi_value);
-    printf("DHT11: Temp=%d.%d°C, Humidity=%d%%\r\n", 25, rand()%10, 30+(rand()%60));
-    //printf("DHT11: Temp=%d.%d°C, Humidity=%d%%\r\n", temp_value/10,temp_value%10,humi_value);
-    temp_value=25;
-    char temp_str[10];
-    sprintf(temp_str,"Temp Value: %d\r\n",temp_value);
-    OLED_ShowStr(0, 3, temp_str, 1);
+    // printf("DHT11: Temp=%d.%d°C, Humidity=%d%%\r\n", 25, rand()%10, 30+(rand()%60));
+    // //printf("DHT11: Temp=%d.%d°C, Humidity=%d%%\r\n", temp_value/10,temp_value%10,humi_value);
+    // temp_value=25;
+    // char temp_str[10];
+    // sprintf(temp_str,"Temp Value: %d\r\n",temp_value);
+    // OLED_ShowStr(0, 3, temp_str, 1);
 
 
-    // 打印上报数据
-    printf(MQTTPUB,light_value,moisture_value,temp_value);
+    // // 打印上报数据
+    // printf(MQTTPUB,light_value,moisture_value,temp_value);
+    //
+    // // 发送MQTT数据到华为云服务器
+    // if(esp8266_send_msg(moisture_value,light_value,temp_value)==0)
+    // {
+    //   printf("Msg send successfully\r\n");
+    // }
+    // else
+    // {
+    //   printf("Msg send error\r\n");
+    // }
 
-    // 发送MQTT数据到华为云服务器
-    if(esp8266_send_msg(moisture_value,light_value,temp_value)==0)
-    {
-      printf("Msg send successfully\r\n");
-    }
-    else
-    {
-      printf("Msg send error\r\n");
-    }
-
-    // IO口测试
-    // FAN(电风扇)
-    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_11);
-    // LIGHT(灯泡)
-    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_10);
-    // WATER(水泵)
-    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_12);
+    // // IO口测试
+    // // FAN(电风扇)
+    // HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_11);
+    // // LIGHT(灯泡)
+    // HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_10);
+    // // WATER(水泵)
+    // HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_12);
 
     // 等待间隔时间
     HAL_Delay(1000); // Delay for 5000 milliseconds
