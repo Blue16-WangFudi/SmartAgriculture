@@ -1,0 +1,25 @@
+# Build outputs
+/build/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/Makefile
+
+# Toolchain artifacts
+*.elf
+*.hex
+*.bin
+*.map
+*.obj
+*.o
+*.d
+
+# IDEs and editors
+/.idea/
+*.iml
+/.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
